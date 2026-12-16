@@ -27,7 +27,7 @@ class WoEEncoder(BaseEstimator, TransformerMixin):
                 edges[0] = -np.inf
                 edges[-1] = np.inf
                 self.bin_edges_[col] = edges
-                binned = pd.cut(series, bins=edges).astype(str).fillna("MISSING")
+                binned = pd.cut(series, bins=edges.tolist()).astype(str).fillna("MISSING")
             else:
                 binned = series.astype(str).fillna("MISSING")
 
@@ -62,7 +62,7 @@ class WoEEncoder(BaseEstimator, TransformerMixin):
         for col in self.selected_features_:
             series = X[col]
             if col in self.bin_edges_:
-                binned = pd.cut(series, bins=self.bin_edges_[col]).astype(str).fillna("MISSING")
+                binned = pd.cut(series, bins=self.bin_edges_[col].tolist()).astype(str).fillna("MISSING")
             else:
                 binned = series.astype(str).fillna("MISSING")
             X_out[col] = binned.map(self.woe_maps_[col]).fillna(0.0)
