@@ -221,3 +221,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project Data & Models
+data/
+models/
+*.csv
+*.parquet
+*.pkl
+*.cbm
+
+# IDE
+.vscode/
+.idea/
+
+# CatBoost training logs
+catboost_info/
+catboost_training.json
+learn_error.tsv
+test_error.tsv
+time_left.tsv
+learn/
+test/
